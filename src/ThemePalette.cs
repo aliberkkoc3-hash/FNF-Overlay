@@ -9,7 +9,9 @@ public enum OverlayTheme
     BlackWhite,
     YellowRed,
     LightBlueRed,
-    Corruption
+    Corruption,
+    VibrixApocalypse,
+    VibrixApocalypseScrapped
 }
 
 public sealed class ThemeColors
@@ -65,6 +67,16 @@ public static class ThemePalette
         Color.FromArgb(5, 5, 8), Color.FromArgb(30, 4, 11), Color.FromArgb(34, 10, 17),
         Color.FromArgb(255, 42, 63), Color.FromArgb(142, 14, 34), Color.FromArgb(255, 126, 139),
         Color.FromArgb(255, 242, 244), Color.FromArgb(184, 145, 153), Color.FromArgb(2, 1, 3));
+        // Mevcut renklerin hemen altına ekle:
+    private static readonly ThemeColors VibrixApocalypseColors = new ThemeColors(
+        Color.FromArgb(14, 6, 18), Color.FromArgb(42, 10, 24), Color.FromArgb(36, 14, 30),
+        Color.FromArgb(255, 65, 54), Color.FromArgb(190, 45, 255), Color.FromArgb(255, 165, 130),
+        Color.FromArgb(250, 240, 245), Color.FromArgb(180, 140, 160), Color.FromArgb(5, 2, 8));
+
+    private static readonly ThemeColors VibrixApocalypseScrappedColors = new ThemeColors(
+        Color.FromArgb(16, 15, 14), Color.FromArgb(34, 28, 25), Color.FromArgb(40, 35, 32),
+        Color.FromArgb(196, 122, 85), Color.FromArgb(120, 130, 125), Color.FromArgb(225, 195, 175),
+        Color.FromArgb(230, 225, 220), Color.FromArgb(145, 138, 132), Color.FromArgb(6, 5, 5));
 
     public static OverlayTheme Current { get; private set; }
 
@@ -85,7 +97,9 @@ public static class ThemePalette
             theme == OverlayTheme.BlackWhite ||
             theme == OverlayTheme.YellowRed ||
             theme == OverlayTheme.LightBlueRed ||
-            theme == OverlayTheme.Corruption;
+            theme == OverlayTheme.Corruption ||
+            theme == OverlayTheme.VibrixApocalypse ||
+            theme == OverlayTheme.VibrixApocalypseScrapped;
     }
 
     public static ThemeColors Get(OverlayTheme theme)
@@ -102,6 +116,10 @@ public static class ThemePalette
                 return LightBlueRedColors;
             case OverlayTheme.Corruption:
                 return CorruptionColors;
+            case OverlayTheme.VibrixApocalypse:
+                return VibrixApocalypseColors;
+            case OverlayTheme.VibrixApocalypseScrapped:
+                return VibrixApocalypseScrappedColors;
             default:
                 return BFAliColors;
         }

@@ -11,6 +11,7 @@ using System.Globalization;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Reflection;
+using FNFOverlayBackend;
 
 public class FNFOverlay : Form
 {
@@ -140,6 +141,7 @@ public class FNFOverlay : Form
     private bool sKeyCooldown = false;
     private OverlayTheme currentTheme = OverlayTheme.Default;
     private bool isExiting = false; // Çift tetiklemeyi önlemek için
+    private UDPBridge udpBridge = new UDPBridge();
 
     public FNFOverlay()
     {
@@ -203,6 +205,7 @@ public class FNFOverlay : Form
     {
         base.OnLoad(e);
         SetClickThrough(true);
+        udpBridge.Start(45678);
         gameLoop.Start();
     }
 
@@ -751,7 +754,7 @@ public class FNFOverlay : Form
             // Klavye Tuşları
             for (int i = 0; i < keys.Length; i++)
             {
-                bool isDown = (GetAsyncKeyState(keys[i]) & 0x8000) != 0;
+                bool isDown = ((GetAsyncKeyState(keys[i]) & 0x8000) != 0) || udpBridge.IsKeyActive(i);
                 int panelY = OverlayLogicalHeight - btnHeight - 12;
 
                 if (isDown)
@@ -827,6 +830,7 @@ public class FNFOverlay : Form
         {
             isExiting = true;
             gameLoop.Stop();
+            udpBridge.Dispose();
             this.Hide(); // Overlay'i hemen gizle
 
             // Açık paneller varsa kapat

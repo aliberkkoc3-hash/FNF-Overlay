@@ -14,6 +14,25 @@ public static class AnimationController
             ThemePalette.DrawCorruptionBackground(graphics, bounds, frame, theme);
             return;
         }
+        if (theme == OverlayTheme.VibrixApocalypse)
+        {
+            // Kıyamet teması için kenarlarda nabız gibi atan tehlike parlaması
+            int pulse = 15 + (int)((Math.Sin(frame * 0.12) + 1) * 14);
+            ThemeColors apocColors = ThemePalette.Get(theme);
+            using (Pen dangerBorder = new Pen(Color.FromArgb(pulse, apocColors.Primary), 2))
+                graphics.DrawRectangle(dangerBorder, bounds.Left + 1, bounds.Top + 1, bounds.Width - 3, bounds.Height - 3);
+        }
+        else if (theme == OverlayTheme.VibrixApocalypseScrapped)
+        {
+            // Scrapped teması için ara sıra gidip gelen bozuk sinyal çizgisi
+            if (frame % 25 < 4)
+            {
+                ThemeColors scrapColors = ThemePalette.Get(theme);
+                int glitchY = bounds.Top + PositiveModulo(frame * 19, Math.Max(1, bounds.Height - 3));
+                using (Brush staticLine = new SolidBrush(Color.FromArgb(35, scrapColors.Highlight)))
+                    graphics.FillRectangle(staticLine, bounds.Left, glitchY, bounds.Width, 2);
+            }
+        }
 
         ThemeColors colors = ThemePalette.Get(theme);
         GraphicsState state = graphics.Save();
@@ -50,6 +69,12 @@ public static class AnimationController
                 break;
             case OverlayTheme.LightBlueRed:
                 DrawMovingColumns(graphics, bounds, frame, colors.Primary, colors.Secondary);
+                break;
+            case OverlayTheme.VibrixApocalypse:
+                DrawApocalypseEmbers(graphics, bounds, frame, colors.Primary, colors.Secondary);
+                break;
+            case OverlayTheme.VibrixApocalypseScrapped:
+                DrawScrappedStatic(graphics, bounds, frame, colors.Primary, colors.Secondary);
                 break;
             default:
                 DrawPulseRings(graphics, bounds, frame, colors.Primary, colors.Secondary);
@@ -148,6 +173,44 @@ public static class AnimationController
             int alpha = 13 + (int)((Math.Sin(frame * 0.09 + i) + 1) * 8);
             using (Brush particle = new SolidBrush(Color.FromArgb(alpha, i % 2 == 0 ? primary : secondary)))
                 graphics.FillEllipse(particle, x, y, size, size);
+        }
+    }
+
+    private static void DrawApocalypseEmbers(Graphics graphics, Rectangle bounds, int frame, Color primary, Color secondary)
+    {
+        // Aşağıdan yukarıya doğru süzülen kıyamet kıvılcımları ve küller
+        for (int i = 0; i < 12; i++)
+        {
+            int x = bounds.Left + PositiveModulo(i * 37 + (int)(Math.Sin(frame * 0.05 + i) * 12), Math.Max(1, bounds.Width));
+            int y = bounds.Bottom - PositiveModulo(frame * (1 + (i % 3)) + i * 23, Math.Max(1, bounds.Height));
+            int size = (i % 3) + 2;
+            int alpha = 25 + (int)((Math.Sin(frame * 0.1 + i) + 1) * 15);
+            Color emberColor = i % 3 == 0 ? secondary : primary;
+
+            using (Brush ember = new SolidBrush(Color.FromArgb(alpha, emberColor)))
+                graphics.FillEllipse(ember, x, y, size, size);
+        }
+    }
+
+    private static void DrawScrappedStatic(Graphics graphics, Rectangle bounds, int frame, Color primary, Color secondary)
+    {
+        // Eskimiş, paslı ve kesintili yatay tarama çizgileri
+        using (Pen rustLine = new Pen(Color.FromArgb(14, primary), 1))
+        {
+            int offset = PositiveModulo(frame / 3, 8);
+            for (int y = bounds.Top + offset; y < bounds.Bottom; y += 8)
+            {
+                graphics.DrawLine(rustLine, bounds.Left, y, bounds.Right, y);
+            }
+        }
+
+        // Rastgele beliren küçük hurda/parazit blokları
+        if (frame % 14 < 5)
+        {
+            int blockY = bounds.Top + PositiveModulo(frame * 13, Math.Max(1, bounds.Height - 4));
+            int blockX = bounds.Left + PositiveModulo(frame * 29, Math.Max(1, bounds.Width - 40));
+            using (Brush scrapNoise = new SolidBrush(Color.FromArgb(24, secondary)))
+                graphics.FillRectangle(scrapNoise, blockX, blockY, 36, 3);
         }
     }
 

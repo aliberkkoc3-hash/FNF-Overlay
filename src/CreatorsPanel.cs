@@ -196,9 +196,9 @@ public class CreatorsPanel : Form
             g.DrawString("BFLec  /  TWIN", fnfFontFooter, twinRoleBrush, twinRoleRect, sfCenter);
 
         // ===================================================
-        // 7. 3D ŞEKİLLİ SÜRÜM BİLGİSİ: "FNF OVERLAY v0.0.6"
+        // 7. 3D ŞEKİLLİ SÜRÜM BİLGİSİ: "FNF OVERLAY v0.0.8"
         // ===================================================
-        string versionText = "FNF OVERLAY v0.0.6";
+        string versionText = "FNF OVERLAY v0.0.8";
         RectangleF versionRect = new RectangleF(0, 143, this.Width, 20);
         
         // Sürüm Siyah 3D Gölge

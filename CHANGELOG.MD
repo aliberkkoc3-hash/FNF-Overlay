@@ -1,5 +1,16 @@
 # FNF Overlay — Değişiklik Günlüğü
 
+Bu günlük, **v0.0.1a** temel sürümünden sonra yapılan ve mevcut **v0.0.8** derlemesine ulaşan değişiklikleri özetler.
+
+## v0.0.8
+
+### Eklendi
+- **Yeni Tema Seçenekleri:** Ayarlar paneline **Vibrix Apocalypse** ve **Vibrix Apocalypse Scrapped** temaları eklendi.
+- **Özel Tema Animasyonları:** `AnimationController` içerisine Vibrix Apocalypse için yükselen kıyamet kıvılcımları ve tehlike parlaması; Scrapped teması için ise paslı tarama çizgileri ve hurda parazit efektleri eklendi.
+
+### İyileştirildi
+- Ayarlar panelindeki tema kartı düzeni ve pencere yüksekliği 8 temayı destekleyecek şekilde genişletildi.
+
 Bu günlük, **v0.0.1a** temel sürümünden sonra yapılan ve mevcut **v0.0.7** derlemesine ulaşan değişiklikleri özetler.
 
 ## v0.0.7
