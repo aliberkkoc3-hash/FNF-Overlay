@@ -1,8 +1,8 @@
 # FNF Overlay — Değişiklik Günlüğü
 
-Bu günlük, **v0.0.1a** temel sürümünden sonra yapılan ve mevcut **v0.0.8** derlemesine ulaşan değişiklikleri özetler.
+Bu günlük, **v0.0.1a** temel sürümünden sonra yapılan ve mevcut **v1.1.2** derlemesine ulaşan değişiklikleri özetler.
 
-## v0.0.8
+## v1.1.2
 
 ### Eklendi
 - **Yeni Tema Seçenekleri:** Ayarlar paneline **Vibrix Apocalypse** ve **Vibrix Apocalypse Scrapped** temaları eklendi.
@@ -10,8 +10,20 @@ Bu günlük, **v0.0.1a** temel sürümünden sonra yapılan ve mevcut **v0.0.8**
 
 ### İyileştirildi
 - Ayarlar panelindeki tema kartı düzeni ve pencere yüksekliği 8 temayı destekleyecek şekilde genişletildi.
+- `SettingsPanel` penceresine çift tamponlama (`DoubleBuffered`) eklenerek ekran yenileme sırasındaki titreme (flicker) sorunu giderildi ve küçük ekranlara tam sığan kompakt yerleşime geçildi.
+- Yapımcı kartı ve kapanış ekranındaki eski sürüm etiketleri güncel sürümle eşitlendi.
 
-Bu günlük, **v0.0.1a** temel sürümünden sonra yapılan ve mevcut **v0.0.7** derlemesine ulaşan değişiklikleri özetler.
+### Düzeltildi
+- Ayarlar paneli açılırken uygulama ikonunun okunamamasından kaynaklanan `ArgumentOutOfRangeException` çökme hatası giderildi.
+
+## v1.1.1
+
+### Eklendi
+- **Prism Crew Kod İmzalama:** Derlenen uygulamaya Prism Crew dijital kod imzası eklendi.
+
+### İyileştirildi
+- Proje dosyaları ve derleme yapılandırması güncellendi, derleme süreci iyileştirildi.
+- Küçük hata düzeltmeleri ve genel proje bakımı yapıldı.
 
 ## v0.0.7
 

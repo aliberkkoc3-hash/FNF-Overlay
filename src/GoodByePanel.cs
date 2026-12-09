@@ -238,7 +238,7 @@ public class GoodByePanel : Form
         // Yapımcı Kapanış İmzası
         using (Brush signatureBrush = new SolidBrush(Color.FromArgb(80, textWhite)))
         {
-            g.DrawString("BY BF_ALIBERK_BF - v0.0.8", fnfFontSmall, signatureBrush, new RectangleF(0, 190, this.Width, 20), sfCenter);
+            g.DrawString("BY BF_ALIBERK_BF - v1.1.2", fnfFontSmall, signatureBrush, new RectangleF(0, 190, this.Width, 20), sfCenter);
         }
 
         Rectangle shutdownTrack = new Rectangle(44, 178, this.Width - 88, 4);
